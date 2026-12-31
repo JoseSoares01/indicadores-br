@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Dólar, Selic, inflação, juro real e desemprego com dados do Banco Central." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 24l9-9 6 5L29 7' fill='none' stroke='%23257de0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>Indicadores BR</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="painel.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Indicadores BR</h1>
+        <p id="resumo">Carregando os dados do Banco Central.</p>
+      </header>
+      <fieldset id="periodo">
+        <legend>Período</legend>
+        <label><input type="radio" name="anos" value="1" /> 1 ano</label>
+        <label><input type="radio" name="anos" value="5" checked /> 5 anos</label>
+        <label><input type="radio" name="anos" value="" /> Tudo</label>
+      </fieldset>
+      <div id="graficos"></div>
+      <footer>
+        <p>
+          Fonte: <a href="https://www3.bcb.gov.br/sgspub/">Banco Central do Brasil, SGS</a>. O juro real é
+          calculado neste projeto. <a href="dados.csv" download>Baixar todos os dados em CSV</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

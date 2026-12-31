@@ -1,0 +1,47 @@
+name: Testar e publicar
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 22 * * 1-5" # dias úteis às 19h30 de Brasília
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: pip install ruff
+      - run: ruff check .
+      - run: python -m unittest
+      - run: node --test tests/*.test.mjs
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    needs: testes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m indicadores
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: pagina
+        uses: actions/deploy-pages@v5
